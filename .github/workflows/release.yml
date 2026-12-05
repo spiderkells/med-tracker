@@ -14,10 +14,10 @@ jobs:
       tag: med-tracker-v${{ inputs.version }}
       version: ${{ inputs.version }}
       tools_ref: 59235c9d27d55274190db4470d611ce530cbf299
-      vst_dir: vst
-      build: bash vst/build.sh
-      host_test: bash vst/test.sh
-      extra: "data:data"
+      vst_dir: med-tracker/vst
+      build: bash med-tracker/vst/build.sh
+      host_test: bash med-tracker/vst/test.sh
+      extra: "med-tracker/data:data"
       user_data: "data/songs data/samples"
       about: An OctaMED SoundStudio-style tracker with its own sample and synth instruments, synced to MPC.
       plugin_id: med-tracker
