@@ -1,0 +1,1182 @@
+{
+ "name": "MED Tracker",
+ "params": [
+  {
+   "key": "song",
+   "name": "Song",
+   "min": 0,
+   "max": 998,
+   "default": 0,
+   "display": "int",
+   "automatable": false,
+   "nudge_pct": 2
+  },
+  {
+   "key": "song_name",
+   "name": "Song file",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "song_prev",
+   "name": "Song prev",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "song",
+   "step_delta": -1
+  },
+  {
+   "key": "song_next",
+   "name": "Song next",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "song",
+   "step_delta": 1
+  },
+  {
+   "key": "load",
+   "name": "Load",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "save",
+   "name": "Save",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "new_song",
+   "name": "New",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "rescan",
+   "name": "Rescan",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "sync",
+   "name": "Sync",
+   "options": [
+    "mpc",
+    "free"
+   ],
+   "default": "mpc",
+   "refresh_display": true
+  },
+  {
+   "key": "play",
+   "name": "Play",
+   "options": [
+    "stop",
+    "play"
+   ],
+   "default": "stop"
+  },
+  {
+   "key": "tempo",
+   "name": "Tempo",
+   "min": 32,
+   "max": 255,
+   "default": 125,
+   "display": "int",
+   "nudge_pct": 2
+  },
+  {
+   "key": "volume",
+   "name": "Volume",
+   "min": 0.0,
+   "max": 1.0,
+   "default": 0.8
+  },
+  {
+   "key": "pad_mode",
+   "name": "Pads",
+   "options": [
+    "notes",
+    "drums"
+   ],
+   "default": "notes"
+  },
+  {
+   "key": "pos",
+   "name": "Position",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "status",
+   "name": "Status",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "edit",
+   "name": "Edit",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off",
+   "refresh_display": true
+  },
+  {
+   "key": "cur_track",
+   "name": "Track",
+   "min": 1,
+   "max": 16,
+   "default": 1,
+   "display": "int",
+   "refresh_display": true,
+   "automatable": false
+  },
+  {
+   "key": "cur_track_prev",
+   "name": "Track prev",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "cur_track",
+   "step_delta": -1
+  },
+  {
+   "key": "cur_track_next",
+   "name": "Track next",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "cur_track",
+   "step_delta": 1
+  },
+  {
+   "key": "cur_line",
+   "name": "Line",
+   "min": 0,
+   "max": 255,
+   "default": 0,
+   "display": "int",
+   "refresh_display": true,
+   "automatable": false,
+   "nudge_pct": 2
+  },
+  {
+   "key": "cur_line_prev",
+   "name": "Line prev",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "cur_line",
+   "step_delta": -1
+  },
+  {
+   "key": "cur_line_next",
+   "name": "Line next",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "cur_line",
+   "step_delta": 1
+  },
+  {
+   "key": "seq",
+   "name": "Seq pos",
+   "min": 0,
+   "max": 255,
+   "default": 0,
+   "display": "int",
+   "refresh_display": true,
+   "automatable": false,
+   "nudge_pct": 2
+  },
+  {
+   "key": "seq_prev",
+   "name": "Seq prev",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "seq",
+   "step_delta": -1
+  },
+  {
+   "key": "seq_next",
+   "name": "Seq next",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "seq",
+   "step_delta": 1
+  },
+  {
+   "key": "instr",
+   "name": "Instrument",
+   "min": 1,
+   "max": 63,
+   "default": 1,
+   "display": "int",
+   "refresh_display": true,
+   "automatable": false,
+   "nudge_pct": 2
+  },
+  {
+   "key": "instr_prev",
+   "name": "Instr prev",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "instr",
+   "step_delta": -1
+  },
+  {
+   "key": "instr_next",
+   "name": "Instr next",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "instr",
+   "step_delta": 1
+  },
+  {
+   "key": "instr_name",
+   "name": "Instrument name",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "edit_step",
+   "name": "Step",
+   "min": 0,
+   "max": 16,
+   "default": 1,
+   "display": "int",
+   "automatable": false
+  },
+  {
+   "key": "cmd",
+   "name": "Command",
+   "min": 0,
+   "max": 31,
+   "default": 0,
+   "display": "int",
+   "automatable": false
+  },
+  {
+   "key": "data",
+   "name": "Data",
+   "min": 0,
+   "max": 255,
+   "default": 0,
+   "display": "int",
+   "automatable": false,
+   "nudge_pct": 2
+  },
+  {
+   "key": "note_up",
+   "name": "Note +",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "note_down",
+   "name": "Note -",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "oct_up",
+   "name": "Oct +",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "oct_down",
+   "name": "Oct -",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "note_off",
+   "name": "Note off",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "clear",
+   "name": "Clear",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "ins_line",
+   "name": "Insert",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "del_line",
+   "name": "Delete",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "new_block",
+   "name": "New block",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "dup_block",
+   "name": "Copy block",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "more_tracks",
+   "name": "Add track",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "view",
+   "name": "View",
+   "options": [
+    "1-8",
+    "9-16"
+   ],
+   "default": "1-8",
+   "refresh_display": true
+  },
+  {
+   "key": "smp",
+   "name": "Sample",
+   "min": 0,
+   "max": 9999,
+   "default": 0,
+   "display": "int",
+   "automatable": false,
+   "nudge_pct": 2
+  },
+  {
+   "key": "smp_name",
+   "name": "Sample file",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "smp_prev",
+   "name": "Sample prev",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "smp",
+   "step_delta": -1
+  },
+  {
+   "key": "smp_next",
+   "name": "Sample next",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false,
+   "step_of": "smp",
+   "step_delta": 1
+  },
+  {
+   "key": "assign",
+   "name": "Assign",
+   "type": "trigger",
+   "momentary": true,
+   "automatable": false
+  },
+  {
+   "key": "mute1",
+   "name": "Mute 1",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute2",
+   "name": "Mute 2",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute3",
+   "name": "Mute 3",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute4",
+   "name": "Mute 4",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute5",
+   "name": "Mute 5",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute6",
+   "name": "Mute 6",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute7",
+   "name": "Mute 7",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute8",
+   "name": "Mute 8",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute9",
+   "name": "Mute 9",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute10",
+   "name": "Mute 10",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute11",
+   "name": "Mute 11",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute12",
+   "name": "Mute 12",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute13",
+   "name": "Mute 13",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute14",
+   "name": "Mute 14",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute15",
+   "name": "Mute 15",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "mute16",
+   "name": "Mute 16",
+   "options": [
+    "off",
+    "on"
+   ],
+   "default": "off"
+  },
+  {
+   "key": "th0",
+   "name": "Head 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "th1",
+   "name": "Head 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "th2",
+   "name": "Head 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "th3",
+   "name": "Head 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "th4",
+   "name": "Head 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "th5",
+   "name": "Head 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "th6",
+   "name": "Head 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "th7",
+   "name": "Head 8",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln0",
+   "name": "Line 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln1",
+   "name": "Line 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln2",
+   "name": "Line 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln3",
+   "name": "Line 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln4",
+   "name": "Line 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln5",
+   "name": "Line 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln6",
+   "name": "Line 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln7",
+   "name": "Line 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "ln8",
+   "name": "Line 8",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c00",
+   "name": "Cell 0 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c01",
+   "name": "Cell 0 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c02",
+   "name": "Cell 0 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c03",
+   "name": "Cell 0 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c04",
+   "name": "Cell 0 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c05",
+   "name": "Cell 0 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c06",
+   "name": "Cell 0 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c07",
+   "name": "Cell 0 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c10",
+   "name": "Cell 1 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c11",
+   "name": "Cell 1 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c12",
+   "name": "Cell 1 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c13",
+   "name": "Cell 1 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c14",
+   "name": "Cell 1 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c15",
+   "name": "Cell 1 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c16",
+   "name": "Cell 1 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c17",
+   "name": "Cell 1 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c20",
+   "name": "Cell 2 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c21",
+   "name": "Cell 2 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c22",
+   "name": "Cell 2 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c23",
+   "name": "Cell 2 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c24",
+   "name": "Cell 2 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c25",
+   "name": "Cell 2 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c26",
+   "name": "Cell 2 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c27",
+   "name": "Cell 2 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c30",
+   "name": "Cell 3 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c31",
+   "name": "Cell 3 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c32",
+   "name": "Cell 3 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c33",
+   "name": "Cell 3 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c34",
+   "name": "Cell 3 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c35",
+   "name": "Cell 3 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c36",
+   "name": "Cell 3 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c37",
+   "name": "Cell 3 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c40",
+   "name": "Cell 4 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c41",
+   "name": "Cell 4 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c42",
+   "name": "Cell 4 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c43",
+   "name": "Cell 4 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c44",
+   "name": "Cell 4 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c45",
+   "name": "Cell 4 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c46",
+   "name": "Cell 4 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c47",
+   "name": "Cell 4 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c50",
+   "name": "Cell 5 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c51",
+   "name": "Cell 5 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c52",
+   "name": "Cell 5 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c53",
+   "name": "Cell 5 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c54",
+   "name": "Cell 5 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c55",
+   "name": "Cell 5 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c56",
+   "name": "Cell 5 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c57",
+   "name": "Cell 5 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c60",
+   "name": "Cell 6 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c61",
+   "name": "Cell 6 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c62",
+   "name": "Cell 6 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c63",
+   "name": "Cell 6 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c64",
+   "name": "Cell 6 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c65",
+   "name": "Cell 6 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c66",
+   "name": "Cell 6 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c67",
+   "name": "Cell 6 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c70",
+   "name": "Cell 7 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c71",
+   "name": "Cell 7 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c72",
+   "name": "Cell 7 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c73",
+   "name": "Cell 7 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c74",
+   "name": "Cell 7 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c75",
+   "name": "Cell 7 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c76",
+   "name": "Cell 7 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c77",
+   "name": "Cell 7 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c80",
+   "name": "Cell 8 0",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c81",
+   "name": "Cell 8 1",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c82",
+   "name": "Cell 8 2",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c83",
+   "name": "Cell 8 3",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c84",
+   "name": "Cell 8 4",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c85",
+   "name": "Cell 8 5",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c86",
+   "name": "Cell 8 6",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  },
+  {
+   "key": "c87",
+   "name": "Cell 8 7",
+   "type": "readout",
+   "display": "string",
+   "automatable": false
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "MED Tracker",
+  "vendor": "community",
+  "uid": "MdTk",
+  "version": 1000,
+  "so": "medtracker.so",
+  "params": "params.json",
+  "layout": "layout.conf",
+  "cc": false,
+  "defines": {
+    "HAS_SONG_POS": 1,
+    "MODULE_SUBDIR": "\"data\"",
+    "PARAM_TEXT_MAX": 64,
+    "STATE_MAX": 262144,
+    "LIT_UPDATE_ON_TEXT_POLL": 1
+  },
+  "build": {
+    "root": "..",
+    "sources": ["src/med_engine.cpp", "src/mpc_port.cpp"],
+    "cflags": ["-Isrc"],
+    "libs": ["-lm"]
+  }
+}
