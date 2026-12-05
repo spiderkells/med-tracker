@@ -1,0 +1,25 @@
+# Builds the MPC plugin in GitHub Actions and attaches the zip to a draft release.
+# Actions tab -> Release -> Run workflow, enter a version (e.g. 0.1.0).
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Version, e.g. 0.1.0", required: true }
+      dry_run: { description: "Build only (zip as a run artifact, no draft release)", type: boolean, default: true }
+jobs:
+  vst:
+    uses: open-mpc/mpc-vst-plugins/.github/workflows/vst-release.yml@59235c9d27d55274190db4470d611ce530cbf299
+    permissions: { contents: write }
+    with:
+      tag: med-tracker-v${{ inputs.version }}
+      version: ${{ inputs.version }}
+      tools_ref: 59235c9d27d55274190db4470d611ce530cbf299
+      vst_dir: vst
+      build: bash vst/build.sh
+      host_test: bash vst/test.sh
+      extra: "data:data"
+      user_data: "data/songs data/samples"
+      about: An OctaMED SoundStudio-style tracker with its own sample and synth instruments, synced to MPC.
+      plugin_id: med-tracker
+      license: MIT
+      dry_run: ${{ inputs.dry_run }}
